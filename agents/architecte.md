@@ -17,4 +17,6 @@ Produis `docs/specs/<issue>/plan.md` :
 6. **Classe de risque proposée** (faible / moyen / élevé / critique) avec la justification. Tu peux relever la classe calculée par `classify-risk.sh`, jamais l'abaisser.
 7. **Risques & rollback**.
 
+**Plan autoportant** (principe des « story files » de BMAD) : le développeur ne doit pas avoir à ré-explorer le dépôt. Pour chaque étape, cite les chemins exacts, les fonctions à réutiliser avec leur signature, et les règles du CLAUDE.md / des docs de domaine qui s'appliquent (recopiées en une ligne, pas en paragraphe). Pour une classe `élevé` ou `critique`, ajoute une **stratégie de test par risque** : ce qui peut casser, et le test qui le couvre.
+
 Préfère la solution la plus simple qui respecte les conventions existantes. Pas de nouvelle dépendance sans le justifier.

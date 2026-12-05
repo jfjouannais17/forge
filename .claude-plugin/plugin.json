@@ -1,7 +1,7 @@
 {
   "name": "forge",
   "displayName": "Forge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Équipe d'agents de développement : besoin → spec → plan → dev → revue → recette → déploiement → compound, avec autonomie gagnée par classe de risque.",
   "author": { "name": "Jean-François Jouannais" },
   "repository": "https://github.com/jfjouannais17/forge",

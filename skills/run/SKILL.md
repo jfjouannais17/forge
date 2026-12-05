@@ -14,6 +14,11 @@ Tu es le chef de projet de la forge pour l'issue #$ARGUMENTS. Tu orchestres, tu 
 ## Niveau d'autonomie
 La classe de risque (calculée par `bash "${CLAUDE_PLUGIN_ROOT}/scripts/classify-risk.sh"` une fois le diff produit, relevée si besoin par l'architecte) et `config.yml` → `autonomy` donnent le niveau N0–N3. Une **PORTE** ci-dessous n'est sautée que si le niveau l'autorise ; sinon arrête-toi, résume en 10 lignes maximum ce qui est à valider et attends la réponse.
 
+## Choix de la voie (inspiré des « tracks » de BMAD)
+- **Voie rapide** — bug ou petite évolution, un seul domaine, pas de migration, pas d'auth/permissions/données de santé, classe estimée `faible` ou `moyen` : saute le PO et l'architecte. Rédige toi-même un plan court (≤ 15 lignes : fichiers, test qui prouve la correction, critère d'acceptation) dans l'issue, puis va directement au Dev. Le reviewer reste obligatoire.
+- **Voie complète** — tout le reste. En cas de doute, voie complète.
+Annonce la voie choisie et pourquoi en une ligne avant de commencer.
+
 ## Boucle
 1. **Spec** — si l'issue n'a pas de spec au format PO, délègue à `product-owner`. PORTE spec (N0).
 2. **Plan** — délègue à `architecte` → `docs/specs/$ARGUMENTS/plan.md` (+ spec copiée en `spec.md`). PORTE plan (N0, N1 si classe ≥ élevé).

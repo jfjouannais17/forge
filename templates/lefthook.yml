@@ -12,4 +12,9 @@ pre-push:
     tests:
       run: npm test
     sast:
-      run: semgrep --config auto --error -q $(git diff --name-only @{push}.. -- '*.ts' '*.tsx' 2>/dev/null || true)
+      # Sur une branche neuve, @{push} n'existe pas : on compare à la branche d'intégration.
+      # Sans fichier modifié, semgrep ne tourne pas (sinon il scannerait tout le dépôt).
+      run: |
+        base=$(git rev-parse --verify -q '@{push}' || echo origin/staging)
+        files=$(git diff --name-only --diff-filter=d "$base"..HEAD -- '*.ts' '*.tsx')
+        [ -z "$files" ] || semgrep --config auto --error -q $files

@@ -10,3 +10,4 @@ Cas à constituer à partir de coach_pilote :
 - dérive de fuseau horaire des créneaux (PR #18, #24)
 - clics bloqués par le flux du routeur Next 15.5 (PR #35)
 - secret CRON_SECRET vide → crons en 401 silencieux (déc. 2026)
+- hook semgrep sur branche sans upstream : scan de tout le dépôt et push bloqué (coach_pilote PR #45, déc. 2026)

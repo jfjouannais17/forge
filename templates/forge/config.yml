@@ -1,0 +1,35 @@
+# Configuration de la forge pour ce projet.
+project: mon-projet
+# Branche vers laquelle partent les PR de la forge (ex. staging) et branche de production.
+integration_branch: staging
+production_branch: main
+
+# Commandes qui doivent passer avant toute revue (exécutées par le développeur).
+verify:
+  - npm run typecheck
+  - npm test
+
+# Règles de sécurité propres au projet, lues par l'agent sécurité.
+security_notes: |
+  À compléter à partir du CLAUDE.md (gardes d'authentification, protection des tables, données sensibles).
+
+# Niveau d'autonomie par classe de risque.
+#  N0 : tout se valide (spec, plan, recette, merge, prod)
+#  N1 : spec validée par l'humain ; plan, revue et PR automatiques ; merge validé
+#  N2 : merge automatique vers la branche d'intégration ; mise en prod validée
+#  N3 : merge et prod automatiques, rollback automatique, notification
+autonomy:
+  faible: N0
+  moyen: N0
+  eleve: N0
+  critique: N0
+
+# Plafonds non franchissables et règles de promotion (appliquées par /forge:retro).
+ceilings:
+  critique: N1
+  eleve: N2
+promotion:
+  window: 10          # derniers éléments de la classe
+  min_clean: 9        # validés sans retouche
+  max_reverts: 0
+  max_incidents: 0

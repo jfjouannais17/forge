@@ -1,0 +1,15 @@
+# Vérifications locales : elles évitent de consommer des minutes GitHub Actions.
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks protect --staged --no-banner
+    typecheck:
+      glob: "*.{ts,tsx}"
+      run: npm run typecheck
+pre-push:
+  commands:
+    tests:
+      run: npm test
+    sast:
+      run: semgrep --config auto --error -q $(git diff --name-only @{push}.. -- '*.ts' '*.tsx' 2>/dev/null || true)

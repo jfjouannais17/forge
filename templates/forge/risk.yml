@@ -1,0 +1,20 @@
+# Classes de risque par chemin (motifs glob bash). La classe la plus haute touchée l'emporte.
+# Tout fichier non listé est « moyen ».
+critique:
+  - "src/lib/auth.ts"
+  - "src/lib/permissions.ts"
+  - "**/.env*"
+eleve:
+  - "prisma/schema.prisma"
+  - "prisma/**"
+  - "scripts/*"
+  - "src/app/api/**"
+  - "vercel.json"
+  - ".github/workflows/*"
+  - "package.json"
+faible:
+  - "docs/*"
+  - "docs/**"
+  - "*.md"
+  - "tests/*"
+  - "tests/**"

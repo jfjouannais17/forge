@@ -1,0 +1,11 @@
+{
+  "name": "jfj-forge",
+  "owner": { "name": "Jean-François Jouannais" },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": "./",
+      "description": "Forge agentique : équipe d'agents build + run, portes de validation, autonomie par classe de risque, amélioration continue."
+    }
+  ]
+}

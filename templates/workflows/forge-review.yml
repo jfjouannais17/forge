@@ -1,0 +1,30 @@
+# NON ACTIVÉ PAR DÉFAUT — à copier dans .github/workflows/ quand une classe atteint N2.
+# Revue automatique d'une PR par Claude (consomme le quota de l'abonnement).
+# Prérequis : `claude setup-token` en local, puis secret CLAUDE_CODE_OAUTH_TOKEN (fait par l'humain).
+name: Forge — revue automatique
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [staging]
+concurrency:
+  group: forge-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    if: contains(github.event.pull_request.labels.*.name, 'forge:auto')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Fais une revue de cette PR selon les règles du CLAUDE.md : conformité à la spec liée,
+            bugs, permissions côté serveur, simplicité. Constats classés bloquant/important/mineur.
+          claude_args: '--model sonnet --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(gh pr:*)"'
